@@ -1,4 +1,9 @@
-# Kempelen
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="public/brand/kempelen-lockup-white.svg">
+    <img src="public/brand/kempelen-lockup.svg" alt="Kempelen" width="320">
+  </picture>
+</h1>
 
 **"I am a robot."** A checkbox for your forms that AI agents can tick and people can't.
 
