@@ -1,0 +1,5 @@
+# Everyone is welcome here, robots most of all.
+User-agent: *
+Allow: /
+
+Sitemap: https://kempelen.paxmoderationai.workers.dev/sitemap.xml

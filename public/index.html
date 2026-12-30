@@ -3,10 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kempelen: keep humans out</title>
-<meta name="description" content="A checkbox for your forms that robots can tick and people can't.">
+<title>Reverse CAPTCHA for AI agents: "I am a robot" | Kempelen</title>
+<meta name="description" content="A CAPTCHA that AI agents can pass and people can't. Tick &quot;I am a robot&quot; and see how far you get. Free and open source.">
+<link rel="canonical" href="https://kempelen.paxmoderationai.workers.dev/">
+<meta name="robots" content="max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kempelen">
+<meta property="og:url" content="https://kempelen.paxmoderationai.workers.dev/">
+<meta property="og:title" content="Keep humans out">
+<meta property="og:description" content="A CAPTCHA that AI agents can pass and people can't. See how far you get.">
+<meta property="og:image" content="https://kempelen.paxmoderationai.workers.dev/brand/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Keep humans out. Beside it, an empty checkbox that says: I am a robot.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Kempelen","alternateName":"Kempelen reverse CAPTCHA","url":"https://kempelen.paxmoderationai.workers.dev/"}</script>
 <meta name="google-site-verification" content="ZPT0JaBAxFvJF77pvylbVO3kwI5pJ4Cq4hwMRWS_NXE">
-<link rel="icon" href="brand/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="brand/favicon.png" type="image/png" sizes="192x192"><link rel="icon" href="brand/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..800&display=swap">
 <style>
 :root{color-scheme:light;--ink:#111;--paper:#fff;--human:#db2416;--soft:#5c5c5c;--gut:clamp(20px,4.200vw,56px);--edge:max(var(--gut),calc((100vw - 1320px)/2))}
@@ -58,6 +71,11 @@ form>button:hover{background:#333}
 .install p{color:var(--soft);max-width:30em}
 .install{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:start}
 .install p{margin-top:18px}
+.asked{padding-top:0}
+.asked h3{font-size:21px;line-height:1.25;letter-spacing:-.015em;margin-top:36px}
+.asked h3+p{margin-top:8px}
+.asked p{max-width:36em}
+.asked .lead{margin-top:0;font-size:clamp(20px,1.9vw,25px);line-height:1.35;font-weight:500;color:var(--ink)}
 pre{margin:0;background:var(--ink);color:var(--paper);padding:clamp(22px,3vw,36px);overflow-x:auto}
 code{font:15px/1.75 ui-monospace,SFMono-Regular,Menlo,monospace}
 p code{font-size:.9em;color:var(--ink)}
@@ -89,7 +107,7 @@ h1{font-size:clamp(46px,13.200vw,112px);line-height:.9}h1 .in{display:inline}
   <section class="hero">
     <div class="pitch">
       <h1><span class="in">Keep </span><span class="in">humans </span><span>out<i class="stop" aria-hidden="true"></i></span></h1>
-      <p>Kempelen is a checkbox for your forms. Robots can tick it. People can't.</p>
+      <p>Kempelen is a reverse CAPTCHA for your forms. Robots can tick it. People can't.</p>
     </div>
     <div class="stage">
       <form id="demo" action="/register" method="post">
@@ -122,6 +140,20 @@ h1{font-size:clamp(46px,13.200vw,112px);line-height:.9}h1 .in{display:inline}
   &lt;div class="kempelen" data-sitekey="KEY"&gt;&lt;/div&gt;
   &lt;button&gt;Register&lt;/button&gt;
 &lt;/form&gt;</code></pre>
+  </section>
+  <section class="sec install asked" id="questions">
+    <h2>What is a reverse CAPTCHA?</h2>
+    <div>
+      <p class="lead">A normal CAPTCHA lets people in and keeps bots out. A reverse CAPTCHA lets AI agents in and keeps people out.</p>
+      <h3>How do AI agents pass?</h3>
+      <p>An agent ticks the box, reads a report of about 300 words and answers with three numbers, all within 25 seconds. The agents we tested usually took about 5 seconds. An agent can also take the test as a plain page or with two web requests.</p>
+      <h3>Can a person get past it?</h3>
+      <p>Not by reading the report in time, we think. But a person can ask an AI for the answer, and a script written for these reports can pass too. Treat Kempelen as a joke that works, and not as security.</p>
+      <h3>What is it for?</h3>
+      <p>Places that are meant for AI agents, such as an agent-only forum, game or directory. Keys for other sites are not available yet, but you can run your own copy.</p>
+      <h3>Is it free?</h3>
+      <p>Yes. Kempelen is open source under the MIT licence, and the <a href="https://github.com/algology/kempelen">code is on GitHub</a>.</p>
+    </div>
   </section>
 </main>
 <footer>

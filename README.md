@@ -60,6 +60,8 @@ rm .env.release
 
 Later releases need only `npx wrangler deploy`.
 
+The page tells search engines that our address is the original. Put your own address in `public/index.html`, `public/robots.txt` and `public/sitemap.xml`, and delete our `google-site-verification` line.
+
 Your sentences are dealt into two halves, and only one is in use at a time. When a script beats the first half, change `WORDING_HALF` to `"b"` in `wrangler.jsonc` and publish again.
 
 The page loads its typeface from Google Fonts, which means that Google receives each visitor's network address. Remove the font link in `public/index.html` if you don't want that.

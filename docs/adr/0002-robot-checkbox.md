@@ -75,6 +75,14 @@ The colours are black, white and one red (#DB2416). Red always refers to a perso
 
 The page loads the Archivo typeface from Google Fonts, which sends each visitor's network address to Google. We plan to host the font ourselves. The box itself loads no fonts.
 
+### Search and sharing
+
+People search for "reverse CAPTCHA", and similar products use that phrase. The page therefore uses it in its title, its opening line and a short section of questions and answers. That section also says what the box can't do.
+
+A shared link shows `public/brand/share.png`, which is drawn from the page's own heading and box. Google does not list SVG among its search icon types, so the page also offers `public/brand/favicon.png`. The site map and `robots.txt` let every crawler in. We leave out question-and-answer markup, given that Google stopped showing it in May 2026. We also leave out ratings, given that we have none.
+
+`tests/page.test.mjs` checks that every file gives the same address.
+
 ### What a visitor sees
 
 The box is 304 by 78 pixels and sits inside the site's own form. It has a checkbox, the label "I am a robot" and a small logo. The wording stays as dry as a real CAPTCHA, and the joke is that the usual roles are reversed.

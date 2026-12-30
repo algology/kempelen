@@ -62,7 +62,7 @@ test('the settings publish only the public folder and hold no key', () => {
   assert.equal(settings.assets.directory, './public/');
   const files = readdirSync(new URL('../public/', import.meta.url), {recursive: true}).filter(f => /\./.test(f));
   for (const f of files) {
-    assert.match(f, /^(index\.html|box\.js|brand[\\/][\w-]+\.(html|svg))$/);
+    assert.match(f, /^(index\.html|box\.js|robots\.txt|sitemap\.xml|brand[\\/]([\w-]+\.(html|svg)|(favicon|share)\.png))$/);
     const text = readFileSync(new URL('../public/' + f, import.meta.url), 'utf8');
     assert.ok(!WORDING.some(l => text.includes(l.text)), f);
   }

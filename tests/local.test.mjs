@@ -27,7 +27,7 @@ test('only the public files are served', async t => {
   const {server, port} = await serve({port: 0});
   t.after(() => server.close());
   const status = async path => (await fetch(`http://localhost:${port}${path}`)).status;
-  for (const path of ['/', '/index.html', '/box.js', '/brand/', '/brand/favicon.svg', '/tests/trial/trial.html', '/start?site=demo']) assert.equal(await status(path), 200, path);
+  for (const path of ['/', '/index.html', '/box.js', '/brand/', '/brand/favicon.svg', '/brand/favicon.png', '/brand/share.png', '/robots.txt', '/sitemap.xml', '/tests/trial/trial.html', '/start?site=demo']) assert.equal(await status(path), 200, path);
   for (const path of ['/server/service.mjs', '/server/challenge.mjs', '/server/wording.mjs', '/wrangler.jsonc', '/nothing.html', '/public/index.html', '/tests/trial/results.jsonl', '/tests/trial/round-1.jsonl', '/docs/adr/0002-robot-checkbox.md', '/.claude/launch.json', '/brand/..%2fserver/service.mjs', '/%2e%2e/box.js'])
     assert.equal(await status(path), path === '/%2e%2e/box.js' ? 200 : 404, path);
 });

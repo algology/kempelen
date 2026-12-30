@@ -11,9 +11,9 @@ import {createStore} from './store.mjs';
 import {register, routeOf} from './demo.mjs';
 
 const ROOT = new URL('../', import.meta.url);
-const TYPES = {'.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml'};
+const TYPES = {'.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml'};
 // Only public/ and the trial page can be opened. The server code and the trial log, which hold answers, cannot.
-const fileFor = path => path === '/tests/trial/trial.html' ? new URL('.' + path, ROOT) : /^\/(brand\/)?[\w-]+\.(html|js|svg)$/.test(path) ? new URL('public' + path, ROOT) : null;
+const fileFor = path => path === '/tests/trial/trial.html' ? new URL('.' + path, ROOT) : /^\/(brand\/)?[\w-]+\.(html|js|svg|png|txt|xml)$/.test(path) ? new URL('public' + path, ROOT) : null;
 // The counts are kept in memory, so a restart clears them.
 export const localStore = () => { const db = new DatabaseSync(':memory:'); return createStore((sql, ...values) => db.prepare(sql).all(...values)); };
 
