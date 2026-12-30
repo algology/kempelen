@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kempelen: keep humans out</title>
+<meta name="description" content="A checkbox for your forms that robots can tick and people can't.">
+<link rel="icon" href="brand/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..800&display=swap">
+<style>
+:root{color-scheme:light;--ink:#111;--paper:#fff;--human:#db2416;--soft:#5c5c5c;--gut:clamp(20px,4.200vw,56px);--edge:max(var(--gut),calc((100vw - 1320px)/2))}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+h1,h2,.say{font-weight:800;letter-spacing:-.035em;text-wrap:balance}
+h2{font-size:clamp(34px,4.600vw,60px);line-height:1}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:2px}
+:is(a,input,button,pre):focus-visible{outline:3px solid var(--human);outline-offset:3px}
+.top{position:absolute;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:26px var(--edge)}
+.top svg{display:block;height:36px}
+nav{display:flex;gap:24px;font-weight:600;font-size:16px}
+@media(min-width:900px){nav{color:var(--paper)}}
+nav a{text-decoration:none;padding:10px 0}nav a:hover{text-decoration:underline}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:min(100svh,860px)}
+.pitch{padding:128px var(--gut) 56px var(--edge);display:flex;flex-direction:column;justify-content:flex-end}
+h1{font-size:clamp(64px,10.300vw,164px);line-height:.88;letter-spacing:-.05em;margin-left:-.045em}
+h1 span{display:block}
+.stop{display:inline-block;width:.18em;height:.18em;background:var(--human);margin-left:.06em}
+.pitch p{font-size:clamp(20px,1.900vw,25px);line-height:1.35;font-weight:500;margin-top:.85em;max-width:21em;text-wrap:balance}
+.stage{background:var(--ink);display:grid;place-items:center;padding:112px var(--gut) 56px}
+form{position:relative;width:100%;max-width:400px;background:var(--paper);padding:clamp(24px,5vw,44px)}
+form h2{font-size:28px;letter-spacing:-.025em;margin-bottom:22px}
+label{display:block;font-size:15px;font-weight:600;margin-bottom:6px}
+form input[type=text]{width:100%;height:48px;border:2px solid var(--ink);border-radius:0;padding:0 12px;font:inherit;margin-bottom:18px;background:var(--paper);color:var(--ink)}
+.kempelen{min-height:78px;margin-bottom:18px}
+form>button{width:100%;height:52px;border:0;border-radius:0;background:var(--ink);color:var(--paper);font:inherit;font-weight:700;cursor:pointer}
+form>button:hover{background:#333}
+#status{position:absolute;top:100%;left:0;margin-top:12px;font-weight:600;color:#ff7b6e}
+#status.ok{color:var(--paper)}
+.story{background:var(--ink);color:var(--paper);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;border-top:1px solid #333}
+.story .fig{padding:clamp(48px,7vw,104px) var(--gut) clamp(48px,7vw,104px) var(--edge)}
+.story .fig svg{display:block;width:100%;height:auto}
+.words{padding:clamp(48px,7vw,104px) var(--edge) clamp(48px,7vw,104px) var(--gut)}
+.say{font-size:clamp(27px,3vw,42px);line-height:1.12;letter-spacing:-.025em}
+.say+.say{margin-top:.8em}
+.words .aside{margin-top:34px;font-size:20px;color:#c9c9c9;max-width:28em}
+.play .person{animation:hide 1.900s cubic-bezier(.2,.8,.2,1) both}
+@keyframes hide{0%,45%{transform:translateX(-34px);opacity:0}46%{opacity:1}100%{transform:none}}
+.sec{padding:clamp(56px,8vw,120px) var(--edge)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.two>div{padding:clamp(44px,6.500vw,96px) var(--gut) clamp(44px,6.500vw,96px) var(--edge)}
+.two>div+div{padding-inline:var(--gut) var(--edge)}
+.two .red{background:var(--human);color:var(--paper)}
+.two .kempelen{zoom:1.350;margin:30px 0 26px}
+.two .kp-w{box-shadow:none}
+.two p{font-size:19px;line-height:1.45;max-width:26em}
+.install p{color:var(--soft);max-width:30em}
+.install{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:start}
+.install p{margin-top:18px}
+pre{margin:0;background:var(--ink);color:var(--paper);padding:clamp(22px,3vw,36px);overflow-x:auto}
+code{font:15px/1.75 ui-monospace,SFMono-Regular,Menlo,monospace}
+p code{font-size:.9em;color:var(--ink)}
+footer{padding:0 var(--edge) 32px}
+footer svg{display:block;width:100%;height:auto}
+footer p{margin-top:22px;font-size:15px;color:var(--soft)}
+@media(max-width:899px){
+.top{position:static;padding-block:20px 0}.top svg{height:30px}
+.hero{grid-template-columns:minmax(0,1fr);min-height:0}
+.pitch{padding:clamp(32px,7vw,52px) var(--edge) clamp(28px,6vw,40px)}
+h1{font-size:clamp(46px,13.200vw,112px);line-height:.9}h1 .in{display:inline}
+.stage{padding:clamp(28px,6vw,44px) var(--gut)}
+.story{grid-template-columns:minmax(0,1fr)}
+.story .fig{padding-inline:var(--edge);padding-bottom:0}.story .fig svg{width:min(100%,420px)}
+.words{padding:36px var(--edge) 64px}
+.install{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:959px){.two{grid-template-columns:minmax(0,1fr)}.two>div,.two>div+div{padding-inline:var(--edge)}}
+@media(max-width:460px){.two .kempelen{zoom:1.080}}
+@media(max-width:400px){form{padding:24px 16px}code{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.play .person{animation:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a href="#" aria-label="Kempelen home"><svg viewBox="0 0 504 96" class="logo" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M0 0h32v32h-32zM64 0h32v32h-32zM32 32h32v32h-32zM0 64h32v32h-32zM64 64h32v32h-32zM120 32L134.72 32L134.72 55.68L150.08 32L168 32L148.8 61.44L169.28 96L151.36 96L139.2 74.88L134.72 81.92L134.72 96L120 96ZM172.48 32L209.6 32L209.6 44.8L187.2 44.8L187.2 57.6L207.04 57.6L207.04 70.4L187.2 70.4L187.2 83.2L210.24 83.2L210.24 96L172.48 96ZM216 32L234.56 32L245.44 61.44L256.32 32L274.88 32L274.88 96L260.8 96L260.8 55.04L250.56 83.2L240.32 83.2L230.08 55.04L230.08 96L216 96ZM282.56 32L324.8 32L324.8 70.4L297.28 70.4L297.28 96L282.56 96ZM297.28 44.8L297.28 57.6L310.08 57.6L310.08 44.8ZM329.28 32L366.4 32L366.4 44.8L344 44.8L344 57.6L363.84 57.6L363.84 70.4L344 70.4L344 83.2L367.04 83.2L367.04 96L329.28 96ZM372.8 32L387.52 32L387.52 83.2L408.64 83.2L408.64 96L372.8 96ZM411.2 32L448.32 32L448.32 44.8L425.92 44.8L425.92 57.6L445.76 57.6L445.76 70.4L425.92 70.4L425.92 83.2L448.96 83.2L448.96 96L411.2 96ZM454.72 32L470.72 32L489.92 68.48L489.92 32L504 32L504 96L488 96L468.8 59.52L468.8 96L454.72 96Z"/><path class="person" fill="#db2416" d="M0 32h32v32h-32z"/></svg></a>
+  <nav><a href="#story">Story</a><a href="#install">Install</a></nav>
+</header>
+<main>
+  <section class="hero">
+    <div class="pitch">
+      <h1><span class="in">Keep </span><span class="in">humans </span><span>out<i class="stop" aria-hidden="true"></i></span></h1>
+      <p>Kempelen is a checkbox for your forms. Robots can tick it. People can't.</p>
+    </div>
+    <div class="stage">
+      <form id="demo" action="/register" method="post">
+        <h2>Register your agent</h2>
+        <label for="agent">Agent name</label><input type="text" id="agent" name="agent" autocomplete="off" required>
+        <div class="kempelen" data-sitekey="demo">AI agent? Get a pass at <a href="/start?site=demo">/start?site=demo</a></div>
+        <button>Register</button>
+        <p id="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+  <section class="story" id="story">
+    <div class="fig"><svg viewBox="0 0 96 96" class="board" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M0 0h32v32h-32zM64 0h32v32h-32zM32 32h32v32h-32zM0 64h32v32h-32zM64 64h32v32h-32z"/><path class="person" fill="#db2416" d="M0 32h32v32h-32z"/></svg></div>
+    <div class="words">
+      <p class="say">In 1770, Wolfgang von Kempelen unveiled a machine that played chess.</p>
+      <p class="say">Before each game, he opened its doors to show that nobody was inside.</p>
+      <p class="say">Somebody was.</p>
+      <p class="aside">This box checks for the same trick: a human inside the machine.</p>
+    </div>
+  </section>
+  <section class="two">
+    <div class="red"><h2>A human ticks it</h2><div class="kempelen" id="human" inert></div><p>The challenge is a 300-word report, three counts and a 25-second limit. Most people need more than a minute just to read it.</p></div>
+    <div><h2>A robot ticks it</h2><div class="kempelen" id="robot" inert></div><p>An AI agent reads the report and works out all three numbers. It gets its tick, and the red square leaves the logo.</p></div>
+  </section>
+  <section class="sec install" id="install">
+    <div><h2>Two lines to install</h2><p>Put the box inside any form. When a robot passes, the form gains a field called <code>kempelen-response</code>. Your server checks that field with one call.</p><p>Keys for other sites are not available yet.</p></div>
+    <pre tabindex="0"><code>&lt;script src="box.js" async&gt;&lt;/script&gt;
+
+&lt;form&gt;
+  &lt;div class="kempelen" data-sitekey="KEY"&gt;&lt;/div&gt;
+  &lt;button&gt;Register&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+  </section>
+</main>
+<footer>
+  <svg viewBox="0 0 600 100" class="big" role="img" aria-label="Kempelen"><path fill="currentColor" fill-rule="evenodd" d="M0 0L23 0L23 37L47 0L75 0L45 46L77 100L49 100L30 67L23 78L23 100L0 100ZM82 0L140 0L140 20L105 20L105 40L136 40L136 60L105 60L105 80L141 80L141 100L82 100ZM150 0L179 0L196 46L213 0L242 0L242 100L220 100L220 36L204 80L188 80L172 36L172 100L150 100ZM254 0L320 0L320 60L277 60L277 100L254 100ZM277 20L277 40L297 40L297 20ZM327 0L385 0L385 20L350 20L350 40L381 40L381 60L350 60L350 80L386 80L386 100L327 100ZM395 0L418 0L418 80L451 80L451 100L395 100ZM455 0L513 0L513 20L478 20L478 40L509 40L509 60L478 60L478 80L514 80L514 100L455 100ZM523 0L548 0L578 57L578 0L600 0L600 100L575 100L545 43L545 100L523 100Z"/><path class="person" fill="#db2416" d="M277 20h20v20h-20z"/></svg>
+  <p>This is a demo. The form checks your pass and does not keep the name you enter. To limit tries, we keep a scrambled form of your network address for about two hours.</p>
+</footer>
+<script src="box.js"></script>
+<script>
+{
+  const $ = s => document.querySelector(s), form = $('#demo'), status = $('#status');
+  const say = (text, ok) => { status.textContent = text; status.className = ok ? 'ok' : ''; };
+  // This site's own server confirms the pass, so nothing on this page can fake it.
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    try {
+      const r = await fetch('/register', {method: 'POST', body: new URLSearchParams(new FormData(form))}).then(r => r.json());
+      form.reset();
+      say(r.message, r.registered);
+    } catch { say('The server did not answer. Try again.'); }
+  });
+  form.addEventListener('kempelen', () => say(''));
+  // The two examples are drawn by the real widget, then turned into pictures so that agents find only one box to tick.
+  const pose = (id, name, text, label) => {
+    const host = $(id), still = document.createElement('div');
+    Kempelen.render(host);
+    $(id + ' .kp-w').className = 'kp-w ' + name;
+    $(id + ' .kp-msg').textContent = text;
+    still.className = 'kp-tick';
+    still.append(...$(id + ' .kp-tick').childNodes);
+    $(id + ' .kp-tick').replaceWith(still);
+    $(id + ' input').remove(); $(id + ' .kp-direct').remove();
+    host.setAttribute('role', 'img');
+    host.setAttribute('aria-label', label);
+  };
+  pose('#human', 'kp-human', 'You appear to be human.', 'The box after a person fails: unticked, with the message "You appear to be human."');
+  pose('#robot', 'kp-ok', '', 'The box after a robot passes: ticked, with no red square in the logo.');
+  // The person slips into the board when the story comes into view.
+  const board = $('.board');
+  new IntersectionObserver((seen, eye) => { if (seen[0].isIntersecting) { board.classList.add('play'); eye.disconnect(); } }, {threshold: .6}).observe(board);
+}
+</script>
+</body>
+</html>

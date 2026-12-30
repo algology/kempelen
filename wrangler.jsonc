@@ -1,0 +1,17 @@
+// Settings for Cloudflare Workers. Only the files in public/ are published. Everything in server/ stays private.
+{
+  "name": "kempelen",
+  "main": "server/worker.mjs",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {"directory": "./public/"},
+  "durable_objects": {"bindings": [{"name": "COUNTS", "class_name": "Counts"}]},
+  "exports": {"Counts": {"type": "durable-object", "storage": "sqlite"}},
+  // The key that seals tests and passes. It is set once with "wrangler secret put KEMPELEN_KEY" and never saved here.
+  "secrets": {"required": ["KEMPELEN_KEY"]},
+  // Which half of the wording is in use. Change it to "b" when a script beats "a".
+  "vars": {"WORDING_HALF": "a"},
+  // Our own log lines only. Cloudflare's request logs would include network addresses.
+  "observability": {"logs": {"enabled": true, "invocation_logs": false}}
+}

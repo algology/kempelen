@@ -1,0 +1,13 @@
+# Private: a script that has the live wording passes every test, and the trial logs quote it.
+server/wording.mjs
+tests/trial/*.jsonl
+docs/private/
+
+# Keys for local use
+.dev.vars*
+.env*
+
+# Tools
+.claude/
+.wrangler/
+node_modules/
